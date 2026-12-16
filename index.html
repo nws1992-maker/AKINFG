@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>식단 기록</title>
+<style>
+  :root { --ground:#F6F7F4; --ink:#1C1F1D; --sub:#5F6661; --green:#2F7A55; --deep:#235E41; --soft:#E6F2EC;
+          --over:#E08A1E; --overSoft:#FDEBD3; --overInk:#8A4A06; --line:#EEF0ED; --grey:#C9CEC8; --red:#B42318; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink);
+         font-family: "Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { max-width: 520px; margin: 0 auto; padding: 28px 18px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .eyebrow { font-size: 12px; font-weight: 700; color: var(--green); }
+  h1 { margin: 4px 0 2px; font-size: 26px; }
+  .muted { font-size: 12px; color: var(--sub); }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .tile, .card { background: #fff; border-radius: 14px; }
+  .tile { padding: 12px 10px; }
+  .tile .k { font-size: 11px; color: var(--sub); }
+  .tile .v { font-size: 20px; font-weight: 700; }
+  .tile .u { font-size: 11px; color: var(--sub); font-weight: 400; }
+  .card { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .title { font-size: 14px; font-weight: 700; }
+  .cal-nav { display: flex; align-items: center; gap: 6px; }
+  .cal-nav button { width: 32px; height: 32px; border: none; background: transparent; font-size: 18px; color: var(--ink); cursor: pointer; border-radius: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .wk { text-align: center; font-size: 11px; color: var(--sub); }
+  .wk.sun { color: var(--red); }
+  .day { height: 46px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .day b { font-size: 12px; }
+  .day span { font-size: 9px; }
+  .day.ok { background: var(--soft); color: var(--deep); }
+  .day.over { background: var(--overSoft); color: var(--overInk); }
+  .day.none b { font-weight: 400; color: #9AA19C; }
+  .legend { display: flex; gap: 12px; font-size: 11px; color: var(--sub); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .entry { padding: 12px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+  .entry .food { font-size: 13px; color: #3F4743; line-height: 1.55; }
+  .badge { font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 7px; }
+  .badge.ok { color: var(--deep); background: var(--soft); }
+  .badge.over { color: var(--overInk); background: var(--overSoft); }
+  svg text { font-size: 9px; fill: var(--sub); }
+  .empty { text-align: center; color: var(--sub); font-size: 14px; padding: 40px 0; }
+  footer { font-size: 11px; color: var(--sub); text-align: center; }
+</style>
+</head>
+<body>
+<main id="app">
+  <div class="empty">불러오는 중…</div>
+</main>
+<script>
+// 식단관리 앱이 하루 한 번 올리는 data.json을 읽어서 보여 준다
+const $ = (s) => document.querySelector(s);
+const fmt = (n) => Math.round(n).toLocaleString("ko-KR");
+const one = (n) => (Math.round(n * 10) / 10).toString();
+const W = "일월화수목금토";
+const iso = (d) => d.toISOString().slice(0, 10);
+const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const md = (s) => { const d = parse(s); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${W[d.getUTCDay()]})`; };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let data = null, month = null;
+
+fetch("data.json?t=" + Date.now()).then((r) => r.ok ? r.json() : null).then((d) => {
+  data = d;
+  if (!d || !d.days) { $("#app").innerHTML = '<div class="empty">아직 올라온 기록이 없어요</div>'; return; }
+  const last = d.days.length ? parse(d.days[d.days.length - 1].date) : new Date();
+  month = new Date(Date.UTC(last.getUTCFullYear(), last.getUTCMonth(), 1));
+  render();
+}).catch(() => { $("#app").innerHTML = '<div class="empty">기록을 불러오지 못했어요</div>'; });
+
+function render() {
+  const d = data, target = d.targetKcal || 2000;
+  const byDate = Object.fromEntries(d.days.map((x) => [x.date, x]));
+  const withMeals = d.days.filter((x) => x.kcal > 0);
+  const today = d.days.length ? parse(d.days[d.days.length - 1].date) : new Date();
+
+  // 이번 주(월~일) 목표 달성
+  const dow = (today.getUTCDay() + 6) % 7;
+  const monday = new Date(today); monday.setUTCDate(today.getUTCDate() - dow);
+  let ok = 0, recorded = 0;
+  for (let i = 0; i < 7; i++) {
+    const day = new Date(monday); day.setUTCDate(monday.getUTCDate() + i);
+    const e = byDate[iso(day)];
+    if (e && e.kcal > 0) { recorded++; if (e.kcal <= target) ok++; }
+  }
+  // 최근 7일 평균
+  const recent = withMeals.slice(-7);
+  const avg = recent.length ? recent.reduce((a, x) => a + x.kcal, 0) / recent.length : 0;
+  // 체중
+  const ws = d.days.filter((x) => x.weight).map((x) => ({ date: x.date, w: x.weight }));
+  const lastW = ws[ws.length - 1];
+  let delta = null;
+  if (lastW) {
+    const ref = new Date(parse(lastW.date)); ref.setUTCDate(ref.getUTCDate() - 14);
+    const before = ws.filter((x) => parse(x.date) <= ref).pop() || ws[0];
+    if (before && before !== lastW) delta = lastW.w - before.w;
+  }
+
+  let html = `
+  <div>
+    <div class="eyebrow">식단관리 · 공유 페이지</div>
+    <h1>${esc(d.nickname || "나")}의 식단 기록</h1>
+    <div class="muted">마지막 업데이트 ${esc(d.updatedText || d.updatedAt || "")}</div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="k">이번 주 목표 달성</div><div class="v" style="color:var(--green)">${ok}<span class="u"> / ${recorded}일</span></div></div>
+    <div class="tile"><div class="k">하루 평균 (7일)</div><div class="v">${avg ? fmt(avg) : "-"}<span class="u"> kcal</span></div></div>
+    <div class="tile"><div class="k">체중 (2주)</div><div class="v">${lastW ? one(lastW.w) : "-"}${delta != null ? `<span class="u" style="color:${delta > 0 ? "var(--over)" : "var(--green)"};font-weight:700"> ${delta > 0 ? "+" : "−"}${one(Math.abs(delta))}</span>` : ""}</div></div>
+  </div>`;
+
+  // 체중 30일 그래프
+  if (ws.length >= 2) {
+    const end = parse(lastW.date), start = new Date(end); start.setUTCDate(end.getUTCDate() - 29);
+    const pts = ws.filter((x) => parse(x.date) >= start);
+    if (pts.length >= 2) {
+      const vals = pts.map((p) => p.w), min = Math.min(...vals) - 0.3, max = Math.max(...vals) + 0.3;
+      const X = (s) => ((parse(s) - start) / 86400000) / 29 * 326, Y = (v) => 10 + (max - v) / (max - min) * 90;
+      const raw = pts.map((p, i) => `${i ? "L" : "M"}${X(p.date).toFixed(1)} ${Y(p.w).toFixed(1)}`).join(" ");
+      const avgLine = pts.map((p, i) => {
+        const t = parse(p.date), from = new Date(t); from.setUTCDate(t.getUTCDate() - 6);
+        const win = pts.filter((q) => parse(q.date) >= from && parse(q.date) <= t).map((q) => q.w);
+        const a = win.reduce((s, v) => s + v, 0) / win.length;
+        return `${i ? "L" : "M"}${X(p.date).toFixed(1)} ${Y(a).toFixed(1)}`;
+      }).join(" ");
+      const lp = pts[pts.length - 1];
+      html += `
+  <div class="card">
+    <div class="row"><span class="title">체중 변화 · 30일</span>${d.goalWeight && lastW.w > d.goalWeight ? `<span class="muted">목표 ${one(d.goalWeight)}kg까지 ${one(lastW.w - d.goalWeight)}kg</span>` : ""}</div>
+    <svg viewBox="0 0 326 110" width="100%" role="img" aria-label="30일 체중 그래프">
+      <line x1="0" y1="10" x2="326" y2="10" stroke="#EEF0ED"/><line x1="0" y1="55" x2="326" y2="55" stroke="#EEF0ED"/><line x1="0" y1="100" x2="326" y2="100" stroke="#EEF0ED"/>
+      <path d="${raw}" fill="none" stroke="#C9CEC8" stroke-width="2"/>
+      <path d="${avgLine}" fill="none" stroke="#2F7A55" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="${X(lp.date).toFixed(1)}" cy="${Y(lp.w).toFixed(1)}" r="3.5" fill="#2F7A55"/>
+      <text x="0" y="8">${one(max - 0.3)}kg</text><text x="0" y="108">${one(min + 0.3)}kg</text>
+    </svg>
+    <div class="muted">초록선: 7일 평균 · 회색: 매일 잰 값</div>
+  </div>`;
+    }
+  }
+
+  // 달력
+  const y = month.getUTCFullYear(), m = month.getUTCMonth();
+  const lead = new Date(Date.UTC(y, m, 1)).getUTCDay(), days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  let cells = "";
+  for (let i = 0; i < lead; i++) cells += "<div></div>";
+  for (let i = 1; i <= days; i++) {
+    const e = byDate[iso(new Date(Date.UTC(y, m, i)))];
+    if (e && e.kcal > 0) {
+      const cls = e.kcal > target ? "over" : "ok";
+      cells += `<div class="day ${cls}"><b>${i}</b><span>${fmt(e.kcal)}</span></div>`;
+    } else cells += `<div class="day none"><b>${i}</b></div>`;
+  }
+  html += `
+  <div class="card">
+    <div class="row">
+      <div class="cal-nav"><button aria-label="이전 달" onclick="move(-1)">‹</button><span class="title">${y}년 ${m + 1}월</span><button aria-label="다음 달" onclick="move(1)">›</button></div>
+      <span class="muted">목표 하루 ${fmt(target)}kcal</span>
+    </div>
+    <div class="grid">${[...W].map((c, i) => `<div class="wk${i ? "" : " sun"}">${c}</div>`).join("")}</div>
+    <div class="grid">${cells}</div>
+    <div class="legend"><span><i style="background:var(--soft)"></i>목표 이내</span><span><i style="background:var(--overSoft)"></i>목표 초과</span></div>
+  </div>`;
+
+  // 최근 기록
+  const recentDays = d.days.filter((x) => x.kcal > 0 || x.weight).slice(-7).reverse();
+  html += `<div class="card" style="gap:0;padding-bottom:2px"><div class="title" style="padding:0 0 8px">최근 기록</div>` +
+    (recentDays.length ? recentDays.map((e) => `
+    <div class="entry">
+      <div class="row" style="align-items:center"><span class="title" style="flex:1">${md(e.date)}</span>${e.kcal ? `<span class="title">${fmt(e.kcal)}kcal</span><span class="badge ${e.kcal > target ? "over" : "ok"}">${e.kcal > target ? "초과" : "목표 이내"}</span>` : ""}</div>
+      ${e.meals && e.meals.length ? `<div class="food">${e.meals.map((x) => `${esc(x.type)} ${esc(x.name)}`).join(" · ")}</div>` : ""}
+      ${e.weight ? `<div class="muted">체중 ${one(e.weight)}kg</div>` : ""}
+    </div>`).join("") : '<div class="entry"><div class="muted">기록이 없어요</div></div>') + `</div>
+  <footer>식단관리 앱에서 하루 한 번 자동으로 올려요</footer>`;
+
+  $("#app").innerHTML = html;
+}
+
+function move(n) { month = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + n, 1)); render(); }
+</script>
+</body>
+</html>
