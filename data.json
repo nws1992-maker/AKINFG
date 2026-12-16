@@ -1,9 +1,9 @@
 {
  "nickname": "원식",
- "updatedAt": "2026-12-16T17:18:23.986382",
- "updatedText": "12월 16일 오후 5:18",
- "targetKcal": 2000,
- "goalWeight": null,
+ "updatedAt": "2026-12-16T17:42:18.054328",
+ "updatedText": "12월 16일 오후 5:42",
+ "targetKcal": 2190,
+ "goalWeight": 76,
  "days": [
   {
    "date": "2026-12-16",
@@ -13,7 +13,8 @@
      "type": "점심",
      "name": "굴라면"
     }
-   ]
+   ],
+   "weight": 84.6
   }
  ]
 }
