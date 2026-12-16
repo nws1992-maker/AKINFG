@@ -1,1 +1,19 @@
-{"nickname":"","updatedText":"아직 올라온 기록이 없어요","targetKcal":2000,"goalWeight":null,"days":[]}
+{
+ "nickname": "원식",
+ "updatedAt": "2026-12-16T17:18:23.986382",
+ "updatedText": "12월 16일 오후 5:18",
+ "targetKcal": 2000,
+ "goalWeight": null,
+ "days": [
+  {
+   "date": "2026-12-16",
+   "kcal": 0,
+   "meals": [
+    {
+     "type": "점심",
+     "name": "굴라면"
+    }
+   ]
+  }
+ ]
+}
