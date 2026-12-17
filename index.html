@@ -37,6 +37,11 @@
          border: 1.5px solid transparent; background: none; font: inherit; color: inherit; padding: 0; cursor: pointer; }
   .day b { font-size: 11.5px; line-height: 1.1; }
   .day span { font-size: 8.5px; line-height: 1.1; }
+  .day .st { letter-spacing: -1px; }
+  .st i { font-style: normal; color: #F2A516; }
+  .st i.off { color: #D9DDD8; }
+  .goals { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--sub); }
+  .goals .y { color: var(--deep); font-weight: 700; }
   .day.ok { background: var(--soft); color: var(--deep); }
   .day.over { background: var(--overSoft); color: var(--overInk); }
   .day.none b { font-weight: 400; color: #9AA19C; }
@@ -100,11 +105,12 @@ function render() {
   // 이번 주(월~일) 목표 달성
   const dow = (today.getUTCDay() + 6) % 7;
   const monday = new Date(today); monday.setUTCDate(today.getUTCDate() - dow);
-  let ok = 0, recorded = 0;
+  let ok = 0, recorded = 0, starSum = 0, starDays = 0;
   for (let i = 0; i < 7; i++) {
     const day = new Date(monday); day.setUTCDate(monday.getUTCDate() + i);
     const e = byDate[iso(day)];
     if (e && e.kcal > 0) { recorded++; if (e.kcal <= target) ok++; }
+    if (e && typeof e.stars === "number" && (e.kcal > 0 || e.workout)) { starDays++; starSum += e.stars; }
   }
   const recent = withMeals.slice(-7);
   const avg = recent.length ? recent.reduce((a, x) => a + x.kcal, 0) / recent.length : 0;
@@ -123,9 +129,9 @@ function render() {
   for (let i = 0; i < lead; i++) cells += "<div></div>";
   for (let i = 1; i <= days; i++) {
     const key = iso(new Date(Date.UTC(y, m, i))), e = byDate[key];
-    const has = e && (e.kcal > 0 || e.weight);
+    const has = e && (e.kcal > 0 || e.weight || e.workout);
     const cls = e && e.kcal > 0 ? (e.kcal > target ? "over" : "ok") : "none";
-    cells += `<button class="day ${cls}${key === sel ? " sel" : ""}" ${has ? `onclick="pick('${key}')"` : "disabled"}><b>${i}</b>${e && e.kcal > 0 ? `<span>${fmt(e.kcal)}</span>` : ""}</button>`;
+    cells += `<button class="day ${cls}${key === sel ? " sel" : ""}" ${has ? `onclick="pick('${key}')"` : "disabled"}><b>${i}</b>${e && typeof e.stars === "number" && (e.kcal > 0 || e.workout) ? `<span class="st">${stars(e.stars)}</span>` : (e && e.kcal > 0 ? `<span>${fmt(e.kcal)}</span>` : "")}</button>`;
   }
 
   // 고른 날
@@ -135,6 +141,7 @@ function render() {
     detail = `
     <div class="row"><span class="title" style="flex:1">${md(sel)}</span>${e.kcal ? `<span class="title">${fmt(e.kcal)}kcal</span><span class="badge ${e.kcal > target ? "over" : "ok"}">${e.kcal > target ? "초과" : "목표 이내"}</span>` : ""}</div>
     ${e.meals && e.meals.length ? `<div class="food">${e.meals.map((x) => `${esc(x.type)} ${esc(x.name)}`).join(" · ")}</div>` : (e.kcal ? "" : '<div class="muted">먹은 기록이 없어요</div>')}
+    ${typeof e.stars === "number" ? `<div class="goals"><span class="st">${stars(e.stars)}</span>${goal(e.kcalOk, `칼로리 ${fmt(target)} 이하`)}${goal(e.proteinOk, `단백질 ${d.proteinGoal || ""}g`)}${goal(e.workout, "운동")}</div>` : ""}
     ${e.weight ? `<div class="muted">체중 ${one(e.weight)}kg</div>` : ""}`;
   }
 
@@ -144,7 +151,8 @@ function render() {
     <div class="muted upd">업데이트<br>${esc(d.updatedText || d.updatedAt || "")}</div>
   </div>
   <div class="tiles">
-    <div class="tile"><div class="k">이번 주 목표 달성</div><div class="v" style="color:var(--green)">${ok}<span class="u"> / ${recorded}일</span></div></div>
+    ${starDays ? `<div class="tile"><div class="k">이번 주 별</div><div class="v" style="color:#C9860A">${starSum}<span class="u"> / ${starDays * 3}개</span></div></div>`
+      : `<div class="tile"><div class="k">이번 주 목표 달성</div><div class="v" style="color:var(--green)">${ok}<span class="u"> / ${recorded}일</span></div></div>`}
     <div class="tile"><div class="k">하루 평균 (7일)</div><div class="v">${avg ? fmt(avg) : "-"}<span class="u"> kcal</span></div></div>
     ${ws.length ? `<button class="tile" onclick="openWeight()" aria-label="체중 그래프 보기">` : `<div class="tile">`}
       <div class="k"><span>체중 (2주)</span>${ws.length ? '<span class="go">그래프 ›</span>' : ""}</div>
@@ -154,7 +162,7 @@ function render() {
   <div class="card">
     <div class="row">
       <div class="nav"><button aria-label="이전 달" onclick="move(-1)">‹</button><span class="title">${y}년 ${m + 1}월</span><button aria-label="다음 달" onclick="move(1)">›</button></div>
-      <span class="muted">목표 ${fmt(target)}kcal · 날짜를 누르면 아래에</span>
+      <span class="muted">${d.proteinGoal ? `★ 칼로리·단백질·운동` : `목표 ${fmt(target)}kcal · 날짜를 누르면 아래에`}</span>
     </div>
     <div class="grid">${[...W].map((c, i) => `<div class="wk${i ? "" : " sun"}">${c}</div>`).join("")}</div>
     <div class="grid">${cells}</div>
@@ -163,6 +171,8 @@ function render() {
   <footer>식단관리 앱에서 하루 한 번 자동으로 올려요</footer>`;
 }
 
+function stars(n) { return [0, 1, 2].map((i) => `<i${i < n ? "" : ' class="off"'}>★</i>`).join(""); }
+function goal(ok, label) { return `<span class="${ok ? "y" : ""}">${ok ? "✓" : "·"} ${label}</span>`; }
 function pick(key) { sel = key; render(); }
 function move(n) { month = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + n, 1)); render(); }
 
