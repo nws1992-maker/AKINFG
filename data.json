@@ -1,13 +1,14 @@
 {
  "nickname": "원식",
- "updatedAt": "2026-12-17T08:14:00.564048",
- "updatedText": "12월 17일 오전 8:14",
+ "updatedAt": "2026-12-17T13:31:11.996720",
+ "updatedText": "12월 17일 오후 1:31",
  "targetKcal": 2190,
+ "proteinGoal": 127,
  "goalWeight": 76,
  "days": [
   {
    "date": "2026-12-16",
-   "kcal": 1770,
+   "kcal": 1810,
    "meals": [
     {
      "type": "점심",
@@ -16,13 +17,21 @@
     {
      "type": "저녁",
      "name": "청년다방1인떡볶이+버터갈릭감자튀김"
+    },
+    {
+     "type": "간식",
+     "name": "귤1개"
     }
    ],
+   "stars": 1,
+   "kcalOk": true,
+   "proteinOk": false,
+   "workout": false,
    "weight": 84.6
   },
   {
    "date": "2026-12-17",
-   "kcal": 354,
+   "kcal": 1004,
    "meals": [
     {
      "type": "아침",
@@ -35,8 +44,16 @@
     {
      "type": "아침",
      "name": "풀무원 실의힘나또"
+    },
+    {
+     "type": "점심",
+     "name": "뚝배기불고기(공기밥절반)"
     }
    ],
+   "stars": 1,
+   "kcalOk": true,
+   "proteinOk": false,
+   "workout": false,
    "weight": 84.5
   }
  ]
