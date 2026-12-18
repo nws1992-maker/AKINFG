@@ -1,9 +1,9 @@
 {
  "nickname": "원식",
- "updatedAt": "2026-12-17T13:31:11.996720",
- "updatedText": "12월 17일 오후 1:31",
- "targetKcal": 2190,
- "proteinGoal": 127,
+ "updatedAt": "2026-12-18T19:38:36.318667",
+ "updatedText": "12월 18일 오후 7:38",
+ "targetKcal": 2170,
+ "proteinGoal": 125,
  "goalWeight": 76,
  "days": [
   {
@@ -31,7 +31,7 @@
   },
   {
    "date": "2026-12-17",
-   "kcal": 1004,
+   "kcal": 1922,
    "meals": [
     {
      "type": "아침",
@@ -48,13 +48,68 @@
     {
      "type": "점심",
      "name": "뚝배기불고기(공기밥절반)"
+    },
+    {
+     "type": "저녁",
+     "name": "참치액 참치 파스타"
+    },
+    {
+     "type": "간식",
+     "name": "아이스아메리카노"
+    },
+    {
+     "type": "간식",
+     "name": "구운계란2개"
+    },
+    {
+     "type": "간식",
+     "name": "제품"
+    }
+   ],
+   "stars": 3,
+   "kcalOk": true,
+   "proteinOk": true,
+   "workout": true,
+   "weight": 84.5
+  },
+  {
+   "date": "2026-12-18",
+   "kcal": 1309,
+   "meals": [
+    {
+     "type": "아침",
+     "name": "방울토마토166g"
+    },
+    {
+     "type": "아침",
+     "name": "닭가슴살스테이크"
+    },
+    {
+     "type": "아침",
+     "name": "풀무원 실의힘나또"
+    },
+    {
+     "type": "아침",
+     "name": "구운계란2개"
+    },
+    {
+     "type": "점심",
+     "name": "오징어덮밥(밥 3\/4공기)"
+    },
+    {
+     "type": "간식",
+     "name": "아이스아메리카노"
+    },
+    {
+     "type": "간식",
+     "name": "구운계란2개"
     }
    ],
    "stars": 1,
    "kcalOk": true,
    "proteinOk": false,
    "workout": false,
-   "weight": 84.5
+   "weight": 83.5
   }
  ]
 }
