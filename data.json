@@ -1,7 +1,7 @@
 {
  "nickname": "원식",
- "updatedAt": "2026-12-18T19:38:36.318667",
- "updatedText": "12월 18일 오후 7:38",
+ "updatedAt": "2026-12-19T14:18:23.783344",
+ "updatedText": "12월 19일 오후 2:18",
  "targetKcal": 2170,
  "proteinGoal": 125,
  "goalWeight": 76,
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-18",
-   "kcal": 1309,
+   "kcal": 1974,
    "meals": [
     {
      "type": "아침",
@@ -97,19 +97,54 @@
      "name": "오징어덮밥(밥 3\/4공기)"
     },
     {
+     "type": "저녁",
+     "name": "된장찌개(앞다리살 168g,애호박,두부반모), 공기밥"
+    },
+    {
      "type": "간식",
      "name": "아이스아메리카노"
     },
     {
      "type": "간식",
      "name": "구운계란2개"
+    },
+    {
+     "type": "간식",
+     "name": "오트몬드 프로핀"
+    }
+   ],
+   "stars": 3,
+   "kcalOk": true,
+   "proteinOk": true,
+   "workout": true,
+   "weight": 83.5
+  },
+  {
+   "date": "2026-12-19",
+   "kcal": 916,
+   "meals": [
+    {
+     "type": "아침",
+     "name": "된장찌개(앞다리살 168g,애호박,두부반모), 공기밥"
+    },
+    {
+     "type": "점심",
+     "name": "구운계란2개"
+    },
+    {
+     "type": "점심",
+     "name": "방울토마토166g"
+    },
+    {
+     "type": "점심",
+     "name": "풀무원 실의힘나또"
     }
    ],
    "stars": 1,
    "kcalOk": true,
    "proteinOk": false,
    "workout": false,
-   "weight": 83.5
+   "weight": 83.3
   }
  ]
 }
