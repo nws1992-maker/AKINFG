@@ -1,9 +1,9 @@
 {
  "nickname": "원식",
- "updatedAt": "2026-12-20T11:37:33.522449",
- "updatedText": "12월 20일 오전 11:37",
- "targetKcal": 2170,
- "proteinGoal": 125,
+ "updatedAt": "2026-12-21T08:19:18.586685",
+ "updatedText": "12월 21일 오전 8:19",
+ "targetKcal": 2180,
+ "proteinGoal": 126,
  "goalWeight": 76,
  "days": [
   {
@@ -121,7 +121,7 @@
   },
   {
    "date": "2026-12-19",
-   "kcal": 916,
+   "kcal": 4176,
    "meals": [
     {
      "type": "아침",
@@ -138,13 +138,52 @@
     {
      "type": "점심",
      "name": "풀무원 실의힘나또"
+    },
+    {
+     "type": "저녁",
+     "name": "삼겹살 1.5인분,공기밥반공기"
+    },
+    {
+     "type": "저녁",
+     "name": "짜장면,탕수육세트"
+    },
+    {
+     "type": "저녁",
+     "name": "칵테일3잔"
+    }
+   ],
+   "stars": 1,
+   "kcalOk": false,
+   "proteinOk": true,
+   "workout": false,
+   "weight": 83.3
+  },
+  {
+   "date": "2026-12-20",
+   "kcal": 2010,
+   "meals": [
+    {
+     "type": "점심",
+     "name": "롯데리아 전주비빔라이스버거"
+    },
+    {
+     "type": "저녁",
+     "name": "로스트비프덮밥+수란"
+    },
+    {
+     "type": "간식",
+     "name": "카라멜팝콘"
+    },
+    {
+     "type": "간식",
+     "name": "딸기라떼"
     }
    ],
    "stars": 1,
    "kcalOk": true,
    "proteinOk": false,
    "workout": false,
-   "weight": 83.3
+   "weight": 84.2
   }
  ]
 }
