@@ -1,9 +1,9 @@
 {
  "nickname": "원식",
- "updatedAt": "2026-12-21T08:19:18.586685",
- "updatedText": "12월 21일 오전 8:19",
- "targetKcal": 2180,
- "proteinGoal": 126,
+ "updatedAt": "2026-12-22T08:14:56.764973",
+ "updatedText": "12월 22일 오전 8:14",
+ "targetKcal": 2190,
+ "proteinGoal": 127,
  "goalWeight": 76,
  "days": [
   {
@@ -183,7 +183,41 @@
    "kcalOk": true,
    "proteinOk": false,
    "workout": false,
-   "weight": 84.2
+   "weight": 84.4
+  },
+  {
+   "date": "2026-12-21",
+   "kcal": 2070,
+   "meals": [
+    {
+     "type": "아침",
+     "name": "빼빼로 아몬드"
+    },
+    {
+     "type": "아침",
+     "name": "빼빼로 쿠키앤크림"
+    },
+    {
+     "type": "점심",
+     "name": "오징어덮밥(밥 3\/4공기)"
+    },
+    {
+     "type": "저녁",
+     "name": "된장찌개(앞다리살 168g,애호박,양파,두부반모), 공기밥"
+    },
+    {
+     "type": "저녁",
+     "name": "풀무원 실의힘나또"
+    },
+    {
+     "type": "간식",
+     "name": "귤 3개"
+    }
+   ],
+   "stars": 2,
+   "kcalOk": true,
+   "proteinOk": false,
+   "workout": true
   }
  ]
 }
