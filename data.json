@@ -1,9 +1,9 @@
 {
  "nickname": "원식",
- "updatedAt": "2026-12-22T08:14:56.764973",
- "updatedText": "12월 22일 오전 8:14",
- "targetKcal": 2190,
- "proteinGoal": 127,
+ "updatedAt": "2026-12-23T08:04:04.567171",
+ "updatedText": "12월 23일 오전 8:04",
+ "targetKcal": 2180,
+ "proteinGoal": 126,
  "goalWeight": 76,
  "days": [
   {
@@ -218,6 +218,37 @@
    "kcalOk": true,
    "proteinOk": false,
    "workout": true
+  },
+  {
+   "date": "2026-12-22",
+   "kcal": 2175,
+   "meals": [
+    {
+     "type": "아침",
+     "name": "된장찌개(앞다리살 168g,애호박,양파,두부반모), 공기밥"
+    },
+    {
+     "type": "점심",
+     "name": "제육덮밥(밥 1\/2공기)"
+    },
+    {
+     "type": "저녁",
+     "name": "된장찌개(앞다리살 168g,애호박,양파,버터), 공기밥"
+    },
+    {
+     "type": "저녁",
+     "name": "풀무원 실의힘나또"
+    },
+    {
+     "type": "저녁",
+     "name": "참좋은 연두부"
+    }
+   ],
+   "stars": 1,
+   "kcalOk": true,
+   "proteinOk": false,
+   "workout": false,
+   "weight": 84
   }
  ]
 }
