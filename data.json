@@ -1,9 +1,9 @@
 {
  "nickname": "원식",
- "updatedAt": "2026-12-23T08:04:04.567171",
- "updatedText": "12월 23일 오전 8:04",
- "targetKcal": 2180,
- "proteinGoal": 126,
+ "updatedAt": "2026-12-24T08:26:53.171925",
+ "updatedText": "12월 24일 오전 8:26",
+ "targetKcal": 2170,
+ "proteinGoal": 125,
  "goalWeight": 76,
  "days": [
   {
@@ -244,11 +244,56 @@
      "name": "참좋은 연두부"
     }
    ],
+   "stars": 0,
+   "kcalOk": false,
+   "proteinOk": false,
+   "workout": false,
+   "weight": 84
+  },
+  {
+   "date": "2026-12-23",
+   "kcal": 660,
+   "meals": [
+    {
+     "type": "아침",
+     "name": "호박인절미"
+    },
+    {
+     "type": "간식",
+     "name": "귤1개"
+    },
+    {
+     "type": "간식",
+     "name": "교자5개"
+    }
+   ],
    "stars": 1,
    "kcalOk": true,
    "proteinOk": false,
    "workout": false,
-   "weight": 84
+   "weight": 83.5
+  },
+  {
+   "date": "2026-12-24",
+   "kcal": 2320,
+   "meals": [
+    {
+     "type": "점심",
+     "name": "많이먹었음. 1500칼로리정도"
+    },
+    {
+     "type": "저녁",
+     "name": "기내식에있는 생선메뉴,큐브치즈,빵반절에 버터"
+    },
+    {
+     "type": "간식",
+     "name": "맥주1잔"
+    }
+   ],
+   "stars": 0,
+   "kcalOk": false,
+   "proteinOk": false,
+   "workout": false
   }
  ]
 }
